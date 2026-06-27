@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace High School | Run with Vision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #113f31;
+            --primary-light: #1b5e4a;
+            --accent: #f2994a;
+            --accent-hover: #e08535;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --muted: #64748b;
+            --white: #ffffff;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background-color: rgba(17, 63, 49, 0.95);
+            backdrop-filter: blur(10px);
+            transition: padding 0.4s var(--transition-smooth), background-color 0.4s;
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            background-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .logo-crest {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cta-nav {
+            background-color: var(--accent);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: background-color 0.3s, transform 0.3s !important;
+        }
+
+        .cta-nav:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- IMMERSIVE HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to right, rgba(17, 63, 49, 0.85), rgba(30, 41, 59, 0.6)),
+                        url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            color: var(--white);
+        }
+
+        .hero-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(242, 153, 74, 0.2);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .motto {
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 14px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(242, 153, 74, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 14px 36px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- PERFORMANCE METRICS (STATS) --- */
+        .stats {
+            background-color: var(--white);
+            padding: 60px 24px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* --- DYNAMIC EVENT MANAGER --- */
+        .section-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .event-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .event-banner {
+            position: relative;
+            height: 180px;
+        }
+
+        .event-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-status {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .event-status.upcoming { background-color: #2f80ed; }
+        .event-status.passed { background-color: var(--muted); }
+
+        .event-content {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-date {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .event-content h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .event-content p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- INTERACTIVE TESTIMONIAL SLIDER --- */
+        .testimonials {
+            background-color: #e6edea;
+            padding: 100px 24px;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quote-icon {
+            font-size: 2.5rem;
+            color: rgba(27, 94, 74, 0.15);
+            margin-bottom: 24px;
+        }
+
+        .testimonial-slide p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-info h4 {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .reviewer-info span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .control-btn {
+            background: var(--white);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .control-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- CAMPUS LOCATION GRID --- */
+        .location-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-details {
+            padding: 60px;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .map-details h3 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .contact-row i {
+            font-size: 1.2rem;
+            color: var(--accent);
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .map-iframe-container {
+            min-height: 400px;
+            position: relative;
+        }
+
+        .map-iframe-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0b261e;
+            color: rgba(255,255,255,0.7);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer em {
+            color: var(--accent);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 992px) {
+            .location-showcase {
+                grid-template-columns: 1fr;
+            }
+            .map-details {
+                padding: 40px;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 40px 24px;
+                gap: 24px;
+                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-links.active { left: 0; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="mainHeader">
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcSApH4_Hn2yXCtfIaGPA84C8dln-8wNwWE-POeQY9ECuDoBiRz46pjh9W5CDqB9hYRqIwhPe_ThLgpGw9w" alt="Crest" class="logo-crest">
+                Grace High
+            </a>
+            <ul class="nav-links" id="navContainer">
+                <li><a href="#">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#location">Find Us</a></li>
+                <li><a href="#location" class="cta-nav">Enroll Now</a></li>
+            </ul>
+            <div class="hamburger" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Showcase -->
+    <section class="hero">
+        <div class="hero-wrapper">
+            <div class="hero-content">
+                <span class="badge">Welcome to Grace High School</span>
+                <h1>Shaping Tomorrow's Visionaries</h1>
+                <div class="motto">"Run with Vision"</div>
+                <p>An elite, forward-focused learning environment dedicated to providing students with the foundational depth and clarity needed to run directly toward their life's purpose.</p>
+                <div class="hero-btns">
+                    <a href="#events" class="btn-primary">Explore Campus Life</a>
+                    <a href="#location" class="btn-secondary">Book a Tour</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Metrics / Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2 class="counter-val" data-target="1200">0</h2>
+                <p>Enrolled Students</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter-val" data-target="98">0</h2>
+                <p>University Acceptance %</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter-val" data-target="45">0</h2>
+                <p>Elite Campus Facilities</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Event Architecture -->
+    <section class="section-wrapper" id="events">
+        <div class="section-header">
+            <h2>Campus Happenings</h2>
+            <p>Our dynamic schedule highlights key events driving holistic student engagement year-round.</p>
+        </div>
+        <div class="events-grid">
+            <!-- Event Item 1 -->
+            <div class="event-card">
+                <div class="event-banner">
+                    <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTlFZVjmfsb_HGCE6bfCQNuBXhunslpVQJqa6i1ohre54_Xkp1ECKkN6pZRWCdZ6CP8m11r-QXbsWpxIv8" alt="Sports Field">
+                    <!-- The engine calculates and overrides this inner text context automatically -->
+                    <span class="event-status upcoming" data-event-date="2026-11-15">Upcoming</span>
+                </div>
+                <div class="event-content">
+                    <span class="event-date">Nov 15, 2026</span>
+                    <h3>Annual Visionary Invitational Track Meet</h3>
+                    <p>Schools across the region converge on our state-of-the-art tracks to run competitive sprints and relays.</p>
+                </div>
+            </div>
+            <!-- Event Item 2 -->
+            <div class="event-card">
+                <div class="event-banner">
+                    <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSwDmHkCWHhA1_J6-X118U1ax-dBplqYnEIQ6fwPnoK6WAz9V3w2Nn3iwQBAWrehsre0wyd-aCudNx-v7Y" alt="Science Lab">
+                    <span class="event-status upcoming" data-event-date="2026-02-10">Upcoming</span>
+                </div>
+                <div class="event-content">
+                    <span class="event-date">Feb 10, 2026</span>
+                    <h3>Next-Gen STEM & Robotics Exhibition</h3>
+                    <p>Students present advanced programming arrays, physical mockups, and chemical mechanics to industry inspectors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Slider Component -->
+    <section class="testimonials" id="testimonials">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="testimonial-slide active">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p>"The teachers at Grace High didn't just hand me a book; they gave me a roadmap. The life-vision training allowed me to navigate my academic transition into mechanical engineering with absolute confidence."</p>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Alumni" class="avatar">
+                <div class="reviewer-info">
+                    <h4>Elena Rostova</h4>
+                    <span>Class of 2024 Alumni</span>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="testimonial-slide">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p>"Enrolling our son here was the best decision we've made. The culture balances competitive academic focus with outstanding values. He truly runs with vision daily."</p>
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Parent" class="avatar">
+                <div class="reviewer-info">
+                    <h4>Marcus Vance</h4>
+                    <span>Parent of Grade 11 Student</span>
+                </div>
+            </div>
+            
+            <!-- Slides navigation triggers -->
+            <div class="slider-controls">
+                <button class="control-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="control-btn" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Campus Context Footer Layout -->
+    <section class="section-wrapper" id="location">
+        <div class="location-showcase">
+            <div class="map-details">
+                <h3>Connect With Us</h3>
+                <div class="contact-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Campus Address</strong>
+                        <p>123 Visionary Boulevard, Education District</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>Admissions Office</strong>
+                        <p>+1 (555) 019-9923</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Inquiries</strong>
+                        <p>admissions@gracehigh.edu</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-iframe-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422934841704!2d-73.98731968459368!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2585f55474c19%3A0x59f5f911f16d8e27!2sTimes%20Square!5e0!3m2!1sen!2s!4v1650000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Base Legal Footer -->
+    <footer>
+        <p>&copy; 2026 Grace High School. Systems Operational. Motto: <em>Run with Vision</em></p>
+    </footer>
+
+    <!-- Advanced Javascript Controller Logic -->
+    <script>
+        // --- 1. HEADER SCROLL INTERSECTION DETECTION ---
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- 2. MOBILE DRAWER OVERLAY TOGGLE ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navContainer = document.getElementById('navContainer');
+        const menuIcon = menuToggle.querySelector('i');
+
+        menuToggle.addEventListener('click', () => {
+            navContainer.classList.toggle('active');
+            if(navContainer.classList.contains('active')) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            } else {
+                menuIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // Close menu drawer automatically on mobile navigation execution
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navContainer.classList.remove('active');
+                menuIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        // --- 3. RUNTIME SCHEDULER (AUTOMATED EVENT TAGS) ---
+        function updateEventStatus() {
+            const today = new Date();
+            document.querySelectorAll('.event-status').forEach(badge => {
+                const targetStr = badge.getAttribute('data-event-date');
+                if(!targetStr) return;
+                const eventDate = new Date(targetStr);
+                
+                // Clear out time parameters for strict calendar date match execution
+                today.setHours(0,0,0,0);
+                eventDate.setHours(0,0,0,0);
+
+                if(today.getTime() === eventDate.getTime()) {
+                    badge.textContent = "Happening Today";
+                    badge.style.backgroundColor = "#27ae60";
+                } else if(today.getTime() > eventDate.getTime()) {
+                    badge.textContent = "Passed";
+                    badge.className = "event-status passed";
+                } else {
+                    badge.textContent = "Upcoming";
+                    badge.className = "event-status upcoming";
+                }
+            });
+        }
+        updateEventStatus();
+
+        // --- 4. INTERACTIVE ACCELERATING COUNTER ENGINE ---
+        const counterValues = document.querySelectorAll('.counter-val');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = entry.target;
+                    const endVal = parseInt(target.getAttribute('data-target'));
+                    let currentVal = 0;
+                    const duration = 1500; // milliseconds
+                    const increment = endVal / (duration / 16); // ~60fps rendering frame rate tracking
+
+                    const timer = setInterval(() => {
+                        currentVal += increment;
+                        if(currentVal >= endVal) {
+                            target.textContent = endVal + (target.textContent.includes('%') || endVal === 98 ? '%' : '+');
+                            clearInterval(timer);
+                        } else {
+                            target.textContent = Math.floor(currentVal) + (endVal === 98 ? '%' : '+');
+                        }
+                    }, 16);
+                    observer.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counterValues.forEach(val => counterObserver.observe(val));
+
+        // --- 5. TESTIMONIAL SLIDER INTERACTION MATRIX ---
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let activeIdx = 0;
+
+        function showSlide(idx) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            if(idx >= slides.length) activeIdx = 0;
+            if(idx < 0) activeIdx = slides.length - 1;
+            slides[activeIdx].classList.add('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            activeIdx++;
+            showSlide(activeIdx);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            activeIdx--;
+            showSlide(activeIdx);
+        });
+    </script>
+</body>
+</html>
